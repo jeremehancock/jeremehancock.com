@@ -644,6 +644,80 @@
 			}
 		}
 
+		/* A site marked "wide" spans both columns. Its text sits on the left and
+		   its "channels" list, a small program guide, on the right. */
+		.site-card.is-wide {
+			grid-column: 1 / -1;
+			flex-direction: row;
+			align-items: stretch;
+			gap: 2rem;
+		}
+
+		.site-main {
+			flex: 1 1 0;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.site-channels {
+			flex: 0 0 40%;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-content: center;
+			gap: 0.6rem;
+			padding: 1.1rem;
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			background: rgba(0, 0, 0, 0.22);
+			position: relative;
+			z-index: 2;
+		}
+
+		.site-channels-head {
+			grid-column: 1 / -1;
+			font-family: var(--mono);
+			font-size: 0.72rem;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--accent-c);
+		}
+
+		.site-channel {
+			display: flex;
+			align-items: center;
+			gap: 0.65rem;
+			padding: 0.55rem 0.7rem;
+			border-radius: 10px;
+			background: rgba(255, 255, 255, 0.04);
+			border: 1px solid var(--border);
+			font-weight: 600;
+			font-size: 0.92rem;
+			color: var(--text);
+		}
+
+		.site-channel .ch-num {
+			font-family: var(--mono);
+			font-size: 0.75rem;
+			color: var(--text-muted);
+		}
+
+		.site-channel img {
+			width: 28px;
+			height: 28px;
+			border-radius: 7px;
+			flex: none;
+		}
+
+		/* Below this the two sides get too narrow for the channel names, so the
+		   channel list goes under the text instead. */
+		@media (max-width: 1040px) {
+			.site-card.is-wide {
+				flex-direction: column;
+				gap: 1.4rem;
+			}
+		}
+
 		/* ---------- Projects ---------- */
 		.projects-grid {
 			display: grid;
@@ -1054,6 +1128,10 @@
 				grid-template-columns: 1fr;
 			}
 
+			.site-channels {
+				grid-template-columns: 1fr;
+			}
+
 			.projects-grid,
 			.skills-grid {
 				grid-template-columns: 1fr;
@@ -1245,9 +1323,8 @@
 		/* ---------- Render: sites ---------- */
 		function renderSites(sites) {
 			const grid = document.getElementById('sitesGrid');
-			grid.innerHTML = sites.map(s => `
-				<a class="card site-card spotlight reveal" href="${esc(s.url)}" target="_blank" rel="noopener"
-				   style="--accent-c:${esc(s.accent || 'var(--accent)')}" aria-label="${esc(s.name)}, ${esc(s.domain)}">
+			grid.innerHTML = sites.map(s => {
+				const main = `
 					<div class="chrome">
 						<span class="dots"><i></i><i></i><i></i></span>
 						<span class="url">${esc(s.domain)}</span>
@@ -1260,9 +1337,26 @@
 						</div>
 					</div>
 					<p>${esc(s.description)}</p>
-					<span class="site-cta">${esc(s.cta || 'Visit site')} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-				</a>
-			`).join('');
+					<span class="site-cta">${esc(s.cta || 'Visit site')} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>`;
+				// A "wide" site spans the whole row. Its optional "channels" list shows
+				// down the right side as a small program guide.
+				const channels = (s.channels || []).map(c => `
+						<span class="site-channel">
+							<span class="ch-num">${esc(c.ch)}</span>
+							<img src="${esc(c.logo)}" alt="" width="28" height="28" loading="lazy">
+							<span>${esc(c.name)}</span>
+						</span>`).join('');
+				const inner = s.wide
+					? `<div class="site-main">${main}</div>${channels ? `
+					<div class="site-channels" aria-hidden="true">
+						<span class="site-channels-head">On now</span>${channels}
+					</div>` : ''}`
+					: main;
+				return `
+				<a class="card site-card${s.wide ? ' is-wide' : ''} spotlight reveal" href="${esc(s.url)}" target="_blank" rel="noopener"
+				   style="--accent-c:${esc(s.accent || 'var(--accent)')}" aria-label="${esc(s.name)}, ${esc(s.domain)}">${inner}
+				</a>`;
+			}).join('');
 		}
 
 		/* ---------- Render: projects ---------- */

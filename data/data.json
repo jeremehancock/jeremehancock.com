@@ -72,6 +72,23 @@
       "url": "https://retrocities.jereme.dev",
       "icon": "fas fa-compact-disc",
       "accent": "#ffb648"
+    },
+    {
+      "name": "tvtime.dev",
+      "domain": "tvtime.dev",
+      "tag": "Media Projects",
+      "description": "One place for my apps and tools for Plex and home media, set up like an old TV channel guide. Pick a channel and tune in.",
+      "cta": "Tune in",
+      "url": "https://tvtime.dev",
+      "icon": "fas fa-tv",
+      "accent": "#4fe3e0",
+      "wide": true,
+      "channels": [
+        { "ch": "101", "name": "Marquee", "logo": "images/sites/tvtime/marquee.svg" },
+        { "ch": "102", "name": "Glimpse", "logo": "images/sites/tvtime/glimpse.png" },
+        { "ch": "103", "name": "Cinemetric", "logo": "images/sites/tvtime/cinemetric.svg" },
+        { "ch": "104", "name": "Episodarr", "logo": "images/sites/tvtime/episodarr.svg" }
+      ]
     }
   ],
   "projects": [
