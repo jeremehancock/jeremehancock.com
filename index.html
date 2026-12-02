@@ -709,11 +709,35 @@
 			flex: none;
 		}
 
-		/* With an odd number of channels, the last one spans both columns
-		   instead of sitting alone in half a row. (The "On now" heading is the
-		   first child, so an odd channel count ends on an even child.) */
+		/* On wide screens the channels read down one column, like a TV
+		   guide, so no channel is ever left alone on a row. */
+		@media (min-width: 1041px) {
+			.site-channels {
+				grid-template-columns: 1fr;
+				gap: 0.45rem;
+			}
+
+			.site-channel {
+				padding: 0.4rem 0.7rem;
+			}
+		}
+
+		/* When the list sits under the text it goes back to two columns. With
+		   an odd number of channels the last one is centered at the same width
+		   as the others. (The "On now" heading is the first child, so an odd
+		   channel count ends on an even child.) */
 		.site-channel:last-child:nth-child(even) {
 			grid-column: 1 / -1;
+			justify-self: center;
+			width: calc((100% - 0.6rem) / 2);
+		}
+
+		@media (min-width: 1041px), (max-width: 680px) {
+			.site-channel:last-child:nth-child(even) {
+				grid-column: auto;
+				justify-self: stretch;
+				width: auto;
+			}
 		}
 
 		/* Below this the two sides get too narrow for the channel names, so the
