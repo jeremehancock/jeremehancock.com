@@ -709,6 +709,13 @@
 			flex: none;
 		}
 
+		/* With an odd number of channels, the last one spans both columns
+		   instead of sitting alone in half a row. (The "On now" heading is the
+		   first child, so an odd channel count ends on an even child.) */
+		.site-channel:last-child:nth-child(even) {
+			grid-column: 1 / -1;
+		}
+
 		/* Below this the two sides get too narrow for the channel names, so the
 		   channel list goes under the text instead. */
 		@media (max-width: 1040px) {
