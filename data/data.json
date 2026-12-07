@@ -85,7 +85,7 @@
       "wide": true,
       "channels": [
         { "ch": "101", "name": "Marquee", "logo": "images/sites/tvtime/marquee.svg" },
-        { "ch": "102", "name": "Glimpse", "logo": "images/sites/tvtime/glimpse.png" },
+        { "ch": "102", "name": "Glimpse", "logo": "images/sites/tvtime/glimpse.svg" },
         { "ch": "103", "name": "Cinemetric", "logo": "images/sites/tvtime/cinemetric.svg" },
         { "ch": "104", "name": "Episodarr", "logo": "images/sites/tvtime/episodarr.svg" },
         { "ch": "105", "name": "CLIX", "logo": "images/sites/tvtime/clix.svg" }
