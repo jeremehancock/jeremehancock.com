@@ -96,21 +96,21 @@
     {
       "name": "Marquee",
       "description": "A self-hosted poster manager for Plex. Swap the artwork for any movie, show, season, or collection, and lock it in so Plex won't overwrite it.",
-      "image": "images/projects/marquee-now.png",
+      "image": "images/projects/marquee-now.png?v=2",
       "url": "https://getmarquee.now",
       "tags": ["Plex", "Posters", "Media"]
     },
     {
       "name": "Glimpse",
       "description": "Share your Plex, Jellyfin, or Emby library as a browsable wall of posters. People just open a link: no account, no app, and no access to your server.",
-      "image": "images/projects/glimpse.png",
+      "image": "images/projects/glimpse.png?v=2",
       "url": "https://getglimpse.now",
       "tags": ["Plex", "Jellyfin", "Emby"]
     },
     {
       "name": "Cinemetric",
       "description": "A Claude Code plugin for Plex. Ask Claude about your library, server health, or who's been watching. Read-only, so nothing on your server is changed.",
-      "image": "images/projects/cinemetric.png",
+      "image": "images/projects/cinemetric.png?v=2",
       "url": "https://cinemetric.dev",
       "tags": ["Plex", "Claude Code", "AI"]
     },
