@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ludanta">
+  <rect width="64" height="64" rx="12" fill="#1c1e24"/>
+  <!-- the bouncing level bars a player shows next to whatever is playing now -->
+  <g fill="#e5a00d">
+    <rect x="12.75" y="30" width="7" height="20" rx="3"/>
+    <rect x="23.25" y="14" width="7" height="36" rx="3"/>
+    <rect x="33.75" y="23" width="7" height="27" rx="3"/>
+    <rect x="44.25" y="36" width="7" height="14" rx="3"/>
+  </g>
+</svg>
